@@ -36,8 +36,6 @@ npm-debug.log*
 *.pem
 *.tsbuildinfo
 
-# Convex generated files
-packages/backend/convex/_generated/
 
 
 # WXT extension build

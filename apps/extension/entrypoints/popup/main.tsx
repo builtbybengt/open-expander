@@ -1,0 +1,17 @@
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+
+import "./style.css"
+import { App } from "./app"
+
+// Follow the system theme, like the web app's default.
+const media = window.matchMedia("(prefers-color-scheme: dark)")
+const applyTheme = () => document.documentElement.classList.toggle("dark", media.matches)
+applyTheme()
+media.addEventListener("change", applyTheme)
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+)

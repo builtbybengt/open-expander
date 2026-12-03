@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  esbuild: true
+  "@clerk/shared": true
+  sharp: true
+  spawn-sync: false
+  browser-tabs-lock: false
+  core-js: false
+# WXT resolves its modules (e.g. @wxt-dev/module-react) from its own location.
+publicHoistPattern:
+  - "@wxt-dev/*"

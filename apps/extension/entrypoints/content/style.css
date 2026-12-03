@@ -1,0 +1,78 @@
+@import "@workspace/ui/globals.css";
+
+/*
+ * The web app gets Geist via next/font. The extension uses the system stack
+ * so it never loads remote fonts into third-party pages.
+ */
+:host {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.oe-root {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+.oe-preview :where(p) {
+  margin: 0 0 0.5em;
+}
+.oe-preview :where(ul, ol) {
+  margin: 0 0 0.5em;
+  padding-left: 1.4em;
+}
+.oe-preview :where(ul) {
+  list-style: disc;
+}
+.oe-preview :where(ol) {
+  list-style: decimal;
+}
+.oe-preview :where(a) {
+  color: var(--primary);
+  text-decoration: underline;
+}
+.oe-preview :where(table) {
+  border-collapse: collapse;
+}
+.oe-preview :where(td, th) {
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+}
+.oe-preview :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Set the overlay clearly apart from the page underneath. */
+.oe-backdrop {
+  background: oklch(0 0 0 / 0.45);
+  backdrop-filter: blur(3px) saturate(0.8);
+  -webkit-backdrop-filter: blur(3px) saturate(0.8);
+  animation: oe-fade-in 120ms ease-out;
+}
+.oe-surface {
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px oklch(0 0 0 / 0.06),
+    0 4px 12px oklch(0 0 0 / 0.12),
+    0 24px 64px -8px oklch(0 0 0 / 0.4);
+  animation: oe-pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.dark .oe-backdrop {
+  background: oklch(0 0 0 / 0.6);
+}
+.dark .oe-surface {
+  border-color: oklch(1 0 0 / 0.14);
+}
+@keyframes oe-fade-in {
+  from { opacity: 0; }
+}
+@keyframes oe-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oe-backdrop, .oe-surface { animation: none; }
+}

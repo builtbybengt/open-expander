@@ -1,0 +1,41 @@
+/* Rich-text content styles for the template editor (tokens only). */
+.oe-editor .ProseMirror {
+  min-height: 18rem;
+  outline: none;
+  padding: 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.oe-editor .ProseMirror > * + * { margin-top: 0.5em; }
+.oe-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.oe-editor .ProseMirror h1 { font-size: 1.5em; font-weight: 700; }
+.oe-editor .ProseMirror h2 { font-size: 1.25em; font-weight: 600; }
+.oe-editor .ProseMirror ul { list-style: disc; padding-left: 1.5em; }
+.oe-editor .ProseMirror ol { list-style: decimal; padding-left: 1.5em; }
+.oe-editor .ProseMirror blockquote { border-left: 2px solid var(--border); padding-left: 1em; color: var(--muted-foreground); }
+.oe-editor .ProseMirror a { color: var(--primary); text-decoration: underline; }
+.oe-editor .ProseMirror img { max-width: 100%; height: auto; border-radius: var(--radius-sm); }
+.oe-editor .ProseMirror img.ProseMirror-selectednode { outline: 2px solid var(--ring); }
+.oe-editor .ProseMirror table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.oe-editor .ProseMirror td,
+.oe-editor .ProseMirror th { border: 1px solid var(--border); padding: 0.25rem 0.5rem; vertical-align: top; position: relative; }
+.oe-editor .ProseMirror th { background: var(--muted); font-weight: 600; text-align: left; }
+.oe-editor .ProseMirror .selectedCell::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklch, var(--primary) 12%, transparent); pointer-events: none; }
+.oe-editor .ProseMirror .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: var(--primary); pointer-events: none; }
+
+.oe-tag {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  border-radius: var(--radius-sm);
+  padding: 0.05em 0.2em;
+}
+.oe-tag-value { background: color-mix(in oklch, var(--primary) 10%, transparent); color: var(--primary); }
+.oe-tag-field { background: color-mix(in oklch, var(--tag-green) 14%, transparent); color: var(--tag-green); }
+.oe-tag-block { background: color-mix(in oklch, var(--tag-violet) 12%, transparent); color: var(--tag-violet); }
+.dark .oe-tag-value { color: var(--sidebar-primary); }
